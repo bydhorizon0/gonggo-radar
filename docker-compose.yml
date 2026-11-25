@@ -1,0 +1,29 @@
+# docker compose up --build  →  http://localhost:8000
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - db-data:/data
+    restart: unless-stopped
+
+  crawler:
+    build:
+      context: .
+      dockerfile: docker/crawler.Dockerfile
+    environment:
+      CRAWL_CONCURRENCY: "6"
+      CRAWL_SCHEDULE_MINUTES: "360" # 6시간마다 자동 수집
+    volumes:
+      - db-data:/data
+      # 전체 사이트 목록(CSV)이 있으면 data/private/SCRAP_SITES.csv에 두세요. 없으면 레포 샘플을 씁니다.
+      - ./data/private:/private:ro
+    shm_size: 1gb
+    init: true
+    restart: unless-stopped
+
+volumes:
+  db-data:
