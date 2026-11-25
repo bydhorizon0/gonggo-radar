@@ -1,0 +1,17 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "FastAPI dashboard API for crawled support-program announcements"
+requires-python = ">=3.14"
+dependencies = [
+    "scrap-core",
+    "fastapi[standard]>=0.120",
+    "pydantic-settings>=2.11",
+]
+
+[tool.fastapi]
+entrypoint = "backend.main:app"
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
