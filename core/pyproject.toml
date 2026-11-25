@@ -1,0 +1,17 @@
+[project]
+name = "scrap-core"
+version = "0.1.0"
+description = "Shared SQLite schema (SQLModel) for the crawler and the dashboard API"
+requires-python = ">=3.14"
+dependencies = [
+    "sqlmodel>=0.0.27",
+    "aiosqlite>=0.21",
+    "sqlalchemy[asyncio]>=2.0.44",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "scrap_core"

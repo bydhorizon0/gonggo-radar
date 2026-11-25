@@ -1,0 +1,46 @@
+[project]
+name = "scrapper-dashboard"
+version = "0.1.0"
+description = "Async Playwright crawler + FastAPI/React dashboard for public support-program announcements"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=1",
+    "ruff>=0.14",
+    "httpx>=0.28",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["core", "crawler", "backend"]
+
+[tool.uv.sources]
+scrap-core = { workspace = true }
+crawler = { workspace = true }
+backend = { workspace = true }
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "SIM905"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["scrap_core", "crawler", "backend"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-q --import-mode=importlib"
+markers = ["browser: Playwright 브라우저가 필요한 통합 테스트"]
+
+[tool.fastapi]
+entrypoint = "backend.main:app"
