@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+
+/* 색 토큰: 라이트/다크를 각각 지정한다(dataviz 참조 팔레트 기반). */
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f2f4f7;
+  --line: rgba(11, 11, 11, 0.09);
+  --ink: #191919;
+  --ink-2: #5f6368;
+  --ink-3: #8a8f98;
+  --accent: #257de0;
+  --accent-ink: #1b64be;
+  --accent-soft: #e8f1fc;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --good: #0aac23;
+  --good-ink: #006c10;
+  --good-soft: #e3f6e6;
+  --warning: #fbb315;
+  --warning-ink: #8a5a00;
+  --warning-soft: #fdf3dc;
+  --critical: #dc3c3d;
+  --critical-ink: #b42526;
+  --critical-soft: #fbe6e6;
+  --neutral: #9aa0a6;
+  --neutral-soft: #eef0f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme='light'])) {
+    color-scheme: dark;
+    --bg: #0b0b0b;
+    --surface: #191919;
+    --surface-2: #222326;
+    --line: rgba(255, 255, 255, 0.1);
+    --ink: #efefef;
+    --ink-2: #a3a3a3;
+    --ink-3: #7c7c7c;
+    --accent: #338ced;
+    --accent-ink: #84b9f3;
+    --accent-soft: #15253a;
+    --grid: #303030;
+    --axis: #474747;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --good: #0aac23;
+    --good-ink: #53c556;
+    --good-soft: #14281a;
+    --warning: #fbb315;
+    --warning-ink: #f6c453;
+    --warning-soft: #2e2510;
+    --critical: #dc3c3d;
+    --critical-ink: #f07a7b;
+    --critical-soft: #331718;
+    --neutral: #6b7078;
+    --neutral-soft: #26282b;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0b0b;
+  --surface: #191919;
+  --surface-2: #222326;
+  --line: rgba(255, 255, 255, 0.1);
+  --ink: #efefef;
+  --ink-2: #a3a3a3;
+  --ink-3: #7c7c7c;
+  --accent: #338ced;
+  --accent-ink: #84b9f3;
+  --accent-soft: #15253a;
+  --grid: #303030;
+  --axis: #474747;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --good: #0aac23;
+  --good-ink: #53c556;
+  --good-soft: #14281a;
+  --warning: #fbb315;
+  --warning-ink: #f6c453;
+  --warning-soft: #2e2510;
+  --critical: #dc3c3d;
+  --critical-ink: #f07a7b;
+  --critical-soft: #331718;
+  --neutral: #6b7078;
+  --neutral-soft: #26282b;
+}
+
+@theme inline {
+  --font-sans: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-ink: var(--good-ink);
+  --color-good-soft: var(--good-soft);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-soft: var(--warning-soft);
+  --color-critical: var(--critical);
+  --color-critical-ink: var(--critical-ink);
+  --color-critical-soft: var(--critical-soft);
+  --color-neutral: var(--neutral);
+  --color-neutral-soft: var(--neutral-soft);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recharts 포커스 테두리 제거 (키보드 포커스는 카드 단위로 제공) */
+.recharts-wrapper *:focus {
+  outline: none;
+}
